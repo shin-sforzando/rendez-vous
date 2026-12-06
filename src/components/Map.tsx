@@ -245,7 +245,8 @@ function MapView({
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          // OSMF Tile Usage Policy requires this exact host; {s} subdomains may be withdrawn without notice
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
         <MapBounds positions={allPositions} />
