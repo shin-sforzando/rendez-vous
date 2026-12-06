@@ -18,7 +18,7 @@ vi.mock('react-leaflet', () => ({
       {children}
     </div>
   ),
-  TileLayer: () => <div data-testid="tile-layer" />,
+  TileLayer: ({ url }: { url: string }) => <div data-testid="tile-layer" data-url={url} />,
   Marker: ({
     children,
   }: {
@@ -47,6 +47,15 @@ describe('Map', () => {
   it('should render the leaflet map', () => {
     render(<MapView locations={[]} />)
     expect(screen.getByTestId('leaflet-map')).toBeInTheDocument()
+  })
+
+  it('should use the exact tile URL required by the OSMF Tile Usage Policy', () => {
+    // The policy says "Use exactly" this URL; {s} subdomains may be withdrawn without notice
+    render(<MapView locations={[]} />)
+    expect(screen.getByTestId('tile-layer')).toHaveAttribute(
+      'data-url',
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+    )
   })
 
   it('should render markers for each location', () => {
