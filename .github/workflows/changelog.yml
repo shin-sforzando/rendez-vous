@@ -1,9 +1,9 @@
 name: Update CHANGELOG
 
+# Manual trigger only: running on every push to main produced a CHANGELOG PR after each merge.
+# Run with `gh workflow run changelog.yml`, or generate locally with `npm run changelog`.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 concurrency:
   group: update-changelog
@@ -15,12 +15,11 @@ permissions:
 
 jobs:
   changelog:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           # git-cliff needs full history to walk all commits
           fetch-depth: 0
