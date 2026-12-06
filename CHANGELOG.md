@@ -1,6 +1,6 @@
 # CHANGELOG
 
-Last updated: 2026-07-04
+Last updated: 2026-12-06
 
 All notable changes to this project will be documented in this file.
 
@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - 2026-02-03 13:48:15 :bug: fix isLoading state management in useStationSearch _by shin-sforzando_
 - 2026-02-03 18:46:33 :bug: address PR review: race condition guard and error/results overlap _by shin-sforzando_
 - 2026-06-06 09:37:45 :bug: assign unique id to Location for stable React keys _by shin-sforzando_
+- 2026-12-06 13:59:56 :bug: remove {s} subdomain from OSM tile URL per usage policy _by shin-sforzando_
 
 ### Features
 
