@@ -2,3 +2,5 @@
 # https://mise.jdx.dev
 [tools]
 node = "24"
+# Provides the binary for `npm run changelog`; pinned here so local output matches a known version
+"aqua:orhun/git-cliff" = "2.14.2"
