@@ -3,10 +3,13 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import tsconfigPaths from 'vite-tsconfig-paths'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), tsconfigPaths()],
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    // Native since Vite 8, so the vite-tsconfig-paths plugin is no longer needed
+    tsconfigPaths: true,
+  },
   build: {
     outDir: 'dist',
     sourcemap: true,
