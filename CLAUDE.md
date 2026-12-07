@@ -31,16 +31,16 @@
 
 ## 技術スタック
 
-| カテゴリ | 技術 |
-| --------- | ------ |
-| フレームワーク | React + Vite + TypeScript |
-| CSSフレームワーク | DaisyUI (Tailwind CSS) |
-| フォーマッター/リンター | Biome.js |
-| 地図ライブラリ | Leaflet + react-leaflet |
-| 地図タイル | OpenStreetMap |
-| 駅データ | 静的JSON（`public/stations.json`、ビルド時生成・Pages配信） |
-| デプロイ | Cloudflare Pages |
-| URL | <https://rendez-vous.pages.dev> |
+| カテゴリ                | 技術                                                        |
+| ----------------------- | ----------------------------------------------------------- |
+| フレームワーク          | React + Vite + TypeScript                                   |
+| CSSフレームワーク       | DaisyUI (Tailwind CSS)                                      |
+| フォーマッター/リンター | Biome.js                                                    |
+| 地図ライブラリ          | Leaflet + react-leaflet                                     |
+| 地図タイル              | OpenStreetMap                                               |
+| 駅データ                | 静的JSON（`public/stations.json`、ビルド時生成・Pages配信） |
+| デプロイ                | Cloudflare Pages                                            |
+| URL                     | <https://rendez-vous.pages.dev>                             |
 
 バックエンドDBは持たない。駅名検索・最寄り駅検索はフロントで静的データに対して実行する（`src/lib/stationData.ts`）。駅データは `npm run generate:stations <geojson>` で `public/stations.json` を再生成する。
 
